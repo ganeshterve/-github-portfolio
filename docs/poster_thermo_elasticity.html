@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-linear Thermo-elasticity Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-navy: #0a1628;
+    --mid-navy: #102040;
+    --panel-bg: #0e1e38;
+    --accent-gold: #c9a227;
+    --accent-teal: #2ec4b6;
+    --accent-red: #e63946;
+    --light-text: #e8eaf0;
+    --muted-text: #8a9bbf;
+    --eq-bg: #07111f;
+    --border: rgba(201,162,39,0.3);
+    --divider: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-navy);
+    font-family: 'Barlow', sans-serif;
+    color: var(--light-text);
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* === NOISE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .poster {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #061022 0%, #0f2040 50%, #061830 100%);
+    border-bottom: 3px solid var(--accent-gold);
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 400px; height: 200px;
+    background: radial-gradient(circle, rgba(46,196,182,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .uni-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .uni-logo {
+    width: 52px; height: 52px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--deep-navy);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .uni-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--muted-text);
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+  }
+
+  .uni-text strong {
+    display: block;
+    color: var(--light-text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .course-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--accent-teal);
+    text-transform: uppercase;
+    border: 1px solid rgba(46,196,182,0.35);
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  .header-title {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-title .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header-title h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .header-title h1 em {
+    color: var(--accent-gold);
+    font-style: italic;
+  }
+
+  .header-title .subtitle {
+    font-size: 15px;
+    color: var(--muted-text);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .header-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .author-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    padding: 6px 14px 6px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .author-avatar {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--accent-gold), #f0c040);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--deep-navy);
+    flex-shrink: 0;
+  }
+
+  .author-info {
+    font-size: 13px;
+    color: var(--light-text);
+    font-weight: 400;
+  }
+
+  .author-info span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted-text);
+    font-weight: 300;
+  }
+
+  /* ===== MAIN GRID ===== */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 24px;
+    gap: 16px;
+  }
+
+  /* ===== PANEL ===== */
+  .panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .panel.gold::before { background: linear-gradient(90deg, var(--accent-gold), transparent); }
+  .panel.teal::before { background: linear-gradient(90deg, var(--accent-teal), transparent); }
+  .panel.red::before { background: linear-gradient(90deg, var(--accent-red), transparent); }
+  .panel.blue::before { background: linear-gradient(90deg, #4a90d9, transparent); }
+  .panel.purple::before { background: linear-gradient(90deg, #9b59b6, transparent); }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .panel-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .panel-title h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .panel p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #b0bdd8;
+    margin-bottom: 10px;
+  }
+
+  .panel p:last-child { margin-bottom: 0; }
+
+  /* ===== EQUATION BLOCKS ===== */
+  .eq-block {
+    background: var(--eq-bg);
+    border: 1px solid rgba(201,162,39,0.2);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 2px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-family: 'EB Garamond', serif;
+    font-size: 14.5px;
+    color: #dde4f2;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+  }
+
+  .eq-block .eq-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  .eq-sub {
+    font-size: 12px;
+    vertical-align: sub;
+  }
+
+  .eq-sup {
+    font-size: 12px;
+    vertical-align: super;
+  }
+
+  /* ===== INLINE MATH (using Unicode/HTML) ===== */
+  .math {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ===== RESULT TABLE ===== */
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+
+  .result-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(201,162,39,0.3);
+    text-align: left;
+  }
+
+  .result-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: #c0cce0;
+  }
+
+  .result-table tr:last-child td { border-bottom: none; }
+
+  .result-table tr:hover td {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .val-fem { color: var(--accent-teal); font-weight: 500; }
+  .val-ana { color: #8fbcdb; }
+  .val-nl  { color: var(--accent-gold); font-weight: 500; }
+
+  /* ===== KEY-VALUE STATS ===== */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-card .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .stat-card .lbl {
+    font-size: 10px;
+    color: var(--muted-text);
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  .val.gold { color: var(--accent-gold); }
+  .val.teal { color: var(--accent-teal); }
+  .val.red  { color: var(--accent-red); }
+  .val.blue { color: #6ab0e8; }
+
+  /* ===== BADGE LIST ===== */
+  .badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  .badge.gold { background: rgba(201,162,39,0.15); color: var(--accent-gold); border: 1px solid rgba(201,162,39,0.3); }
+  .badge.teal { background: rgba(46,196,182,0.12); color: var(--accent-teal); border: 1px solid rgba(46,196,182,0.3); }
+  .badge.blue { background: rgba(74,144,217,0.12); color: #7ab5e8; border: 1px solid rgba(74,144,217,0.3); }
+  .badge.red  { background: rgba(230,57,70,0.12);  color: #e88a8a; border: 1px solid rgba(230,57,70,0.3); }
+
+  /* ===== FLOW DIAGRAM ===== */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    color: var(--light-text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    color: var(--accent-gold);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ===== CONVERGENCE VISUAL ===== */
+  .conv-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 60px;
+    margin: 10px 0;
+  }
+
+  .conv-bar {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .conv-bar::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--muted-text);
+    white-space: nowrap;
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,162,39,0.1), rgba(201,162,39,0.05));
+    border: 1px solid rgba(201,162,39,0.35);
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin: 10px 0;
+  }
+
+  .highlight-box .hl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 5px;
+  }
+
+  .highlight-box p {
+    font-size: 12.5px;
+    color: #c8d4e8;
+    margin: 0;
+  }
+
+  /* ===== SVG CHARTS ===== */
+  .chart-wrap {
+    margin: 10px 0;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  /* ===== SPAN CLASSES ===== */
+  .col-full { grid-column: 1 / -1; }
+  .col-span-2 { grid-column: span 2; }
+
+  /* ===== SEPARATOR ===== */
+  .sep {
+    height: 1px;
+    background: var(--divider);
+    margin: 12px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #061022;
+    border-top: 2px solid rgba(201,162,39,0.3);
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted-text);
+  }
+
+  .footer .refs {
+    font-style: italic;
+  }
+
+  .footer .course {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+  }
+
+  /* ===== SECTION WITHIN PANEL ===== */
+  .subsection {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .subsection-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin-bottom: 7px;
+  }
+
+  /* ===== CONCLUSION POINTS ===== */
+  .conclusion-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+
+  .conclusion-list li {
+    font-size: 12.5px;
+    color: #b0bdd8;
+    line-height: 1.5;
+    padding: 5px 0 5px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+
+  .conclusion-list li:last-child { border-bottom: none; }
+
+  .conclusion-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* Mesh study table smaller */
+  .mesh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin: 8px 0;
+  }
+
+  .mesh-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(46,196,182,0.25);
+    text-align: left;
+  }
+
+  .mesh-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #b0bdd8;
+  }
+
+  .mesh-table tr:last-child td { border-bottom: none; }
+
+  .tag-nl { color: var(--accent-teal); font-size: 10px; font-weight: 700; margin-right: 2px; }
+  .tag-lin { color: #7ab5e8; font-size: 10px; font-weight: 700; margin-right: 2px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-top">
+      <div class="uni-badge">
+        <div class="uni-logo">ISD</div>
+        <div class="uni-text">
+          <strong>Universität Stuttgart</strong>
+          Institute of Structural Mechanics and Dynamics<br>in Aerospace Engineering (ISD)
+        </div>
+      </div>
+      <div class="course-tag">SoCP 2025 · Group 2</div>
+    </div>
+
+    <div class="header-title">
+      <div class="eyebrow">Simulation of Coupled Problems with the Finite Element Method</div>
+      <h1><em>Non-linear</em> Thermo-elasticity</h1>
+      <div class="subtitle">Coupled thermo-mechanical FEM formulation in reference configuration · Summer Semester 2025</div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="author-chip">
+        <div class="author-avatar">AS</div>
+        <div class="author-info">Adinath Shirodkar <span></span></div>
+      </div>
+      <div class="author-chip">
+        <div class="author-avatar">GT</div>
+        <div class="author-info">Ganesh Vasant Terve <span></span></div>
+      </div>
+      <div class="author-chip">
+        <div class="author-avatar" style="background: linear-gradient(135deg, #2ec4b6, #1a9e94);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a1628" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="author-info">Prof. Dr.-Ing. Tim Ricken <span>Supervising Professor</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN GRID ===== -->
+  <div class="main-grid">
+
+    <!-- COL 1: Theory -->
+
+    <!-- Panel 1: Helmholtz Free Energy -->
+    <div class="panel gold">
+      <div class="panel-title">
+        <span class="panel-num">01</span>
+        <h2>Helmholtz Free Energy & Stress Tensors</h2>
+      </div>
+      <p>The constitutive framework is grounded in a hyperelastic Helmholtz free energy function coupling mechanical invariants with thermal effects:</p>
+      <div class="eq-block">
+        <div class="eq-label">FREE ENERGY DENSITY</div>
+        ρ₀Ψ = α₁(J<sup style="font-size:10px">−2/3</sup>I<sub style="font-size:10px">C</sub>−3) + α₂(J<sup style="font-size:10px">−4/3</sup>II<sub style="font-size:10px">C</sub>−3) + <sup>α₃</sup>/<sub>2</sub>(J−1)²<br>
+        &nbsp;&nbsp;&nbsp;− ρ₀β ln(J)(θ−θ₀) − ρ₀c<sub style="font-size:10px">ε</sub>[θ ln(θ/θ₀) − θ + θ₀]
+      </div>
+      <div class="badge-list">
+        <span class="badge teal">I<sub style="font-size:9px">C</sub> = tr(C)</span>
+        <span class="badge teal">II<sub style="font-size:9px">C</sub> = ½(I<sub style="font-size:9px">C</sub>²−tr(C²))</span>
+        <span class="badge gold">J = √det C</span>
+        <span class="badge blue">C = F<sup style="font-size:9px">T</sup>F</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">2nd Piola-Kirchhoff Stress (S)</div>
+        <div class="eq-block">
+          <div class="eq-label">S = 2ρ₀ ∂Ψ/∂C</div>
+          S = 2[(α₁J<sup style="font-size:10px">−2/3</sup>+α₂J<sup style="font-size:10px">−4/3</sup>I<sub style="font-size:10px">C</sub>)I − α₂J<sup style="font-size:10px">−4/3</sup>C + f₃C<sup style="font-size:10px">−1</sup>]
+        </div>
+        <p style="font-size:12px; color:var(--muted-text);">where f₃ encodes volumetric and thermal coupling terms. First Piola-Kirchhoff stress follows as P = FS.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Simo–Pister Model</div>
+        <div class="eq-block">
+          <div class="eq-label">SPECIAL CASE</div>
+          S = μ(I − C<sup style="font-size:10px">−1</sup>) + λ ln(J) C<sup style="font-size:10px">−1</sup> − β(θ−θ₀)C<sup style="font-size:10px">−1</sup>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Governing Equations -->
+    <div class="panel teal">
+      <div class="panel-title">
+        <span class="panel-num">02</span>
+        <h2>Governing Equations &amp; Weak Forms</h2>
+      </div>
+
+      <p>The coupled problem is formulated in the reference configuration Ω₀ under quasi-static assumptions with no body forces or heat sources.</p>
+
+      <div class="flow">
+        <div class="flow-step">Strong Form (Ω<sub style="font-size:10px">t</sub>)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Piola Transform</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Ref. Config. (Ω₀)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Galerkin Weak Form</div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Balance of Linear Momentum</div>
+        <div class="eq-block">
+          <div class="eq-label">WEAK FORM RESIDUAL</div>
+          R<sub style="font-size:10px">u</sub> = ∫<sub style="font-size:10px">Ω₀</sub> S : δE dV − ∫<sub style="font-size:10px">∂Ω₀</sub> t̄·δu dA = 0
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Energy Balance (Heat Equation)</div>
+        <div class="eq-block">
+          <div class="eq-label">WEAK FORM RESIDUAL</div>
+          R<sub style="font-size:10px">θ</sub> = ∫ρ₀c<sub style="font-size:10px">ε</sub>θ̇ δθ dV − ∫Q·∇δθ dV<br>&nbsp;&nbsp;&nbsp;&nbsp;+ ∫βθ Grad(ẋ)·F<sup style="font-size:10px">−T</sup>δθ dV = 0
+        </div>
+        <p style="font-size:12px;">Reference heat flux: <span style="font-family:'EB Garamond',serif; color: #dde4f2;">Q = −kJC<sup>−1</sup>Grad θ</span></p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Monolithic Coupled System</div>
+        <div class="eq-block">
+          <div class="eq-label">NEWTON–RAPHSON SYSTEM</div>
+          [K<sub style="font-size:10px">uu</sub> K<sub style="font-size:10px">uθ</sub>; K<sub style="font-size:10px">θu</sub> K<sub style="font-size:10px">θθ</sub>]{Δu; Δθ} = −{R<sub style="font-size:10px">u</sub>; R<sub style="font-size:10px">θ</sub>}
+        </div>
+        <div class="badge-list">
+          <span class="badge gold">K<sub style="font-size:9px">uu</sub>: Material + Geometric</span>
+          <span class="badge red">K<sub style="font-size:9px">uθ</sub>: Thermo-mech coupling</span>
+          <span class="badge teal">K<sub style="font-size:9px">θu</sub>: Mech-thermal coupling</span>
+          <span class="badge blue">K<sub style="font-size:9px">θθ</sub>: Heat capacity + conduction</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Discretization -->
+    <div class="panel blue">
+      <div class="panel-title">
+        <span class="panel-num">03</span>
+        <h2>Discretization &amp; Time Integration</h2>
+      </div>
+
+      <div class="subsection" style="margin-top:0; padding-top:0; border-top:none;">
+        <div class="subsection-title">Space Discretization (2nd-Order Triangles)</div>
+        <div class="eq-block">
+          <div class="eq-label">FIELD APPROXIMATION</div>
+          u = Σ φ<sup style="font-size:10px">I</sup> d<sup style="font-size:10px">I</sup><sub style="font-size:10px">u</sub>,&nbsp; θ = Σ φ<sup style="font-size:10px">I</sup> d<sup style="font-size:10px">I</sup><sub style="font-size:10px">θ</sub>,&nbsp; ∇θ = Σ L<sup style="font-size:10px">I</sup> d<sup style="font-size:10px">I</sup><sub style="font-size:10px">θ</sub>
+        </div>
+        <p style="font-size:12px; color:var(--muted-text);">Non-linear strain-displacement operator B<sup>u</sup><sub>NL</sub> maps nodal displacements to Green-Lagrange strain increments ΔC.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Backward Euler Time Integration</div>
+        <div class="eq-block">
+          <div class="eq-label">IMPLICIT · 1ST ORDER · UNCONDITIONALLY STABLE</div>
+          θ̇<sub style="font-size:10px">n+1</sub> = (θ<sub style="font-size:10px">n+1</sub> − θ<sub style="font-size:10px">n</sub>) / Δt,&nbsp;&nbsp; ∂θ̇/∂θ = 1/Δt
+        </div>
+        <p style="font-size:12px;">The implicit scheme couples time and Newton iterations, requiring nonlinear solution at each step.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Material Tangent Tensor ℂ</div>
+        <p style="font-size:12px;">The fourth-order tensor ℂ = ∂S/∂E = 2∂S/∂C is assembled from contributions of f₁, f₂, f₃ terms, including:</p>
+        <div class="badge-list">
+          <span class="badge gold">Deviatoric Neo-Hookean</span>
+          <span class="badge teal">Volumetric penalty</span>
+          <span class="badge red">Thermal expansion ∂S/∂θ = −ρ₀βC⁻¹</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Thermal Tangent Operators</div>
+        <div class="eq-block">
+          <div class="eq-label">CONDUCTION TANGENT</div>
+          ∂R<sub style="font-size:10px">θ</sub>/∂(∇<sub style="font-size:10px">X</sub>θ) = ∇<sub style="font-size:10px">X</sub>v<sub style="font-size:10px">θ</sub> · κJC<sup style="font-size:10px">−1</sup> · ∇<sub style="font-size:10px">X</sub>(Δθ)
+        </div>
+        <p style="font-size:12px; color:var(--muted-text);">Additional tangents arise from coupling terms (∂R<sub>θ</sub>/∂C, ∂R<sub>θ</sub>/∂F) capturing geometry change effects on heat conduction.</p>
+      </div>
+    </div>
+
+    <!-- ===== ROW 2 ===== -->
+
+    <!-- Panel 4: Cantilever Results -->
+    <div class="panel gold">
+      <div class="panel-title">
+        <span class="panel-num">04</span>
+        <h2>Results I — Cantilever Beam</h2>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="val gold">1.5m</div>
+          <div class="lbl">Beam Length</div>
+        </div>
+        <div class="stat-card">
+          <div class="val teal">0.1m</div>
+          <div class="lbl">Cross Section</div>
+        </div>
+        <div class="stat-card">
+          <div class="val blue">120×8×2</div>
+          <div class="lbl">Mesh Elements</div>
+        </div>
+        <div class="stat-card">
+          <div class="val red">100 kN/m²</div>
+          <div class="lbl">Max Transverse Load</div>
+        </div>
+      </div>
+
+      <!-- Deflection chart SVG -->
+      <div class="chart-wrap">
+        <svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" style="width:100%; background:#07111f; border-radius:3px; border:1px solid rgba(255,255,255,0.06);">
+          <!-- Grid -->
+          <line x1="50" y1="10" x2="50" y2="115" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="50" y1="115" x2="420" y2="115" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="50" y1="80" x2="420" y2="80" stroke="rgba(255,255,255,0.04)" stroke-dasharray="3,3"/>
+          <line x1="50" y1="47" x2="420" y2="47" stroke="rgba(255,255,255,0.04)" stroke-dasharray="3,3"/>
+          <!-- Y labels -->
+          <text x="44" y="118" fill="#4a5e7a" font-size="8" text-anchor="end">0</text>
+          <text x="44" y="84" fill="#4a5e7a" font-size="8" text-anchor="end">50</text>
+          <text x="44" y="51" fill="#4a5e7a" font-size="8" text-anchor="end">100</text>
+          <text x="44" y="18" fill="#4a5e7a" font-size="8" text-anchor="end">150</text>
+          <!-- X labels -->
+          <text x="50" y="126" fill="#4a5e7a" font-size="8" text-anchor="middle">0</text>
+          <text x="124" y="126" fill="#4a5e7a" font-size="8" text-anchor="middle">25</text>
+          <text x="198" y="126" fill="#4a5e7a" font-size="8" text-anchor="middle">50</text>
+          <text x="272" y="126" fill="#4a5e7a" font-size="8" text-anchor="middle">75</text>
+          <text x="346" y="126" fill="#4a5e7a" font-size="8" text-anchor="middle">100 kN</text>
+
+          <!-- Analytical Linear (blue, high) -->
+          <polyline points="50,115 124,95.4 198,75.8 272,56.2 346,36.6 420,17" fill="none" stroke="#4a90d9" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- FEM Linear (teal) -->
+          <polyline points="50,115 124,96.2 198,77.2 272,58.1 346,39.1 420,19.8" fill="none" stroke="#2ec4b6" stroke-width="2"/>
+          <!-- Analytical Nonlinear (gold, lower) -->
+          <polyline points="50,115 124,97.8 198,80.4 272,63.0 346,45.8 420,27.2" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- FEM Nonlinear (red) -->
+          <polyline points="50,115 124,98.4 198,81.3 272,64.1 346,47.0 420,28.6" fill="none" stroke="#e63946" stroke-width="2"/>
+
+          <!-- Dots at Q=100 -->
+          <circle cx="420" cy="17" r="3" fill="#4a90d9"/>
+          <circle cx="420" cy="19.8" r="3" fill="#2ec4b6"/>
+          <circle cx="420" cy="27.2" r="3" fill="#c9a227"/>
+          <circle cx="420" cy="28.6" r="3" fill="#e63946"/>
+
+          <!-- Legend -->
+          <rect x="55" y="14" width="12" height="2" fill="#4a90d9" opacity="0.8"/>
+          <text x="71" y="17" fill="#8a9bbf" font-size="8">Ana. Linear</text>
+          <rect x="55" y="22" width="12" height="2" fill="#2ec4b6"/>
+          <text x="71" y="25" fill="#8a9bbf" font-size="8">FEM Linear</text>
+          <rect x="130" y="14" width="12" height="2" fill="#c9a227" opacity="0.8"/>
+          <text x="146" y="17" fill="#8a9bbf" font-size="8">Ana. Nonlinear</text>
+          <rect x="130" y="22" width="12" height="2" fill="#e63946"/>
+          <text x="146" y="25" fill="#8a9bbf" font-size="8">FEM Nonlinear</text>
+
+          <!-- Axis labels -->
+          <text x="235" y="136" fill="#4a5e7a" font-size="8" text-anchor="middle">Transverse Force Q [kN]</text>
+          <text x="10" y="68" fill="#4a5e7a" font-size="8" text-anchor="middle" transform="rotate(-90,10,68)">Deflection [mm]</text>
+
+          <text x="235" y="9" fill="#6a8aaa" font-size="9" text-anchor="middle" font-weight="600">Max Deflection vs Load — FEM vs Analytical</text>
+        </svg>
+      </div>
+
+      <!-- Comparison table -->
+      <table class="result-table">
+        <thead><tr><th>Case</th><th>FEM Solution</th><th>Analytical</th><th>Δ Error</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Linear</td>
+            <td class="val-fem">175.97 mm</td>
+            <td class="val-ana">192.86 mm</td>
+            <td style="color:#e88a8a;">8.8%</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Linear</strong></td>
+            <td class="val-nl">149.63 mm</td>
+            <td class="val-ana">162.78 mm</td>
+            <td style="color:#e88a8a;">8.1%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Panel 5: Newton Convergence -->
+    <div class="panel red">
+      <div class="panel-title">
+        <span class="panel-num">05</span>
+        <h2>Newton Convergence Behaviour</h2>
+      </div>
+
+      <!-- Convergence chart -->
+      <div class="chart-wrap">
+        <svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg" style="width:100%; background:#07111f; border-radius:3px; border:1px solid rgba(255,255,255,0.06);">
+          <!-- Grid -->
+          <line x1="55" y1="10" x2="55" y2="105" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="55" y1="105" x2="420" y2="105" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="55" y1="77" x2="420" y2="77" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2,3"/>
+          <line x1="55" y1="49" x2="420" y2="49" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2,3"/>
+          <line x1="55" y1="21" x2="420" y2="21" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2,3"/>
+          <!-- Y log labels -->
+          <text x="50" y="108" fill="#4a5e7a" font-size="7.5" text-anchor="end">10⁻¹¹</text>
+          <text x="50" y="80" fill="#4a5e7a" font-size="7.5" text-anchor="end">10⁻⁷</text>
+          <text x="50" y="52" fill="#4a5e7a" font-size="7.5" text-anchor="end">10⁻³</text>
+          <text x="50" y="24" fill="#4a5e7a" font-size="7.5" text-anchor="end">10¹</text>
+          <!-- Convergence curve (quadratic-like drop) -->
+          <polyline points="55,18 101,44 147,77 193,50 239,77 285,35 331,70 377,95 420,105" fill="none" stroke="#e63946" stroke-width="2"/>
+          <circle cx="55" cy="18" r="3" fill="#e63946"/>
+          <circle cx="101" cy="44" r="3" fill="#e63946"/>
+          <circle cx="147" cy="77" r="3" fill="#e63946"/>
+          <circle cx="193" cy="50" r="3" fill="#e63946"/>
+          <circle cx="239" cy="77" r="3" fill="#e63946"/>
+          <circle cx="285" cy="35" r="3" fill="#e63946"/>
+          <circle cx="331" cy="70" r="3" fill="#e63946"/>
+          <circle cx="377" cy="95" r="3" fill="#e63946"/>
+          <circle cx="420" cy="105" r="3" fill="#2ec4b6"/>
+          <!-- X labels -->
+          <text x="55" y="115" fill="#4a5e7a" font-size="7.5" text-anchor="middle">1</text>
+          <text x="147" y="115" fill="#4a5e7a" font-size="7.5" text-anchor="middle">3</text>
+          <text x="239" y="115" fill="#4a5e7a" font-size="7.5" text-anchor="middle">5</text>
+          <text x="331" y="115" fill="#4a5e7a" font-size="7.5" text-anchor="middle">7</text>
+          <text x="420" y="115" fill="#4a5e7a" font-size="7.5" text-anchor="middle">8</text>
+          <text x="235" y="125" fill="#4a5e7a" font-size="8" text-anchor="middle">Newton Iteration</text>
+          <text x="10" y="62" fill="#4a5e7a" font-size="8" text-anchor="middle" transform="rotate(-90,10,62)">Residual</text>
+          <text x="235" y="9" fill="#6a8aaa" font-size="9" text-anchor="middle" font-weight="600">Nonlinear Cantilever — Quadratic Convergence</text>
+        </svg>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="val gold">8</div>
+          <div class="lbl">Iterations (full load)</div>
+        </div>
+        <div class="stat-card">
+          <div class="val teal">3–4</div>
+          <div class="lbl">Iterations (incremental)</div>
+        </div>
+        <div class="stat-card">
+          <div class="val red">10⁻¹¹</div>
+          <div class="lbl">Final residual</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hl-title">Incremental Loading Advantage</div>
+        <p>With incremental loading, the predictor for step m is the converged solution from step m−1, so the initial residual is small and quadratic convergence is reached quickly. A single large load step starts far from equilibrium, requiring up to 8 iterations.</p>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Mesh Convergence Study</div>
+        <p style="font-size:12px;">Mesh refinement beyond <strong>120 elements</strong> (12×8×2) changes only the 4th significant digit of tip deflection — confirming mesh-independent results.</p>
+      </div>
+    </div>
+
+    <!-- Panel 6: Bimetallic -->
+    <div class="panel purple">
+      <div class="panel-title">
+        <span class="panel-num">06</span>
+        <h2>Results II — Bimetallic Strip</h2>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="val teal">100mm</div>
+          <div class="lbl">Strip Length</div>
+        </div>
+        <div class="stat-card">
+          <div class="val gold">300 K</div>
+          <div class="lbl">Initial Temp T₀</div>
+        </div>
+        <div class="stat-card">
+          <div class="val red">350 mJ/(s·mm²)</div>
+          <div class="lbl">Heat Flux q</div>
+        </div>
+      </div>
+
+      <!-- Bimetallic deflection vs time SVG -->
+      <div class="chart-wrap">
+        <svg viewBox="0 0 440 115" xmlns="http://www.w3.org/2000/svg" style="width:100%; background:#07111f; border-radius:3px; border:1px solid rgba(255,255,255,0.06);">
+          <!-- Grid -->
+          <line x1="50" y1="8" x2="50" y2="95" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="50" y1="95" x2="420" y2="95" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="50" y1="62" x2="420" y2="62" stroke="rgba(255,255,255,0.04)" stroke-dasharray="3,3"/>
+          <line x1="50" y1="29" x2="420" y2="29" stroke="rgba(255,255,255,0.04)" stroke-dasharray="3,3"/>
+          <!-- Disconnect line -->
+          <line x1="116" y1="8" x2="116" y2="95" stroke="rgba(230,57,70,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="118" y="16" fill="#e63946" font-size="8">t=0.6s disconnect</text>
+          <!-- Nonlinear deflection -->
+          <polyline points="50,95 116,87 182,78 248,69 314,60 380,51 420,46" fill="none" stroke="#9b59b6" stroke-width="2"/>
+          <!-- Linear deflection (slightly higher) -->
+          <polyline points="50,95 116,86 182,77 248,67 314,57 380,47 420,42" fill="none" stroke="#2ec4b6" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- Y labels -->
+          <text x="45" y="98" fill="#4a5e7a" font-size="7.5" text-anchor="end">0</text>
+          <text x="45" y="65" fill="#4a5e7a" font-size="7.5" text-anchor="end">20</text>
+          <text x="45" y="32" fill="#4a5e7a" font-size="7.5" text-anchor="end">35</text>
+          <!-- X labels -->
+          <text x="50" y="106" fill="#4a5e7a" font-size="7.5" text-anchor="middle">0</text>
+          <text x="182" y="106" fill="#4a5e7a" font-size="7.5" text-anchor="middle">2</text>
+          <text x="314" y="106" fill="#4a5e7a" font-size="7.5" text-anchor="middle">4</text>
+          <text x="420" y="106" fill="#4a5e7a" font-size="7.5" text-anchor="middle">5.5s</text>
+          <!-- Legend -->
+          <rect x="270" y="11" width="10" height="2" fill="#9b59b6"/>
+          <text x="284" y="14" fill="#8a9bbf" font-size="8">NL Deflection</text>
+          <rect x="270" y="19" width="10" height="2" fill="#2ec4b6" stroke-dasharray="4,2"/>
+          <text x="284" y="22" fill="#8a9bbf" font-size="8">Lin Deflection</text>
+          <text x="235" y="8" fill="#6a8aaa" font-size="9" text-anchor="middle" font-weight="600">Downward Deflection vs Time</text>
+          <text x="235" y="112" fill="#4a5e7a" font-size="8" text-anchor="middle">Time (s)</text>
+          <text x="8" y="55" fill="#4a5e7a" font-size="8" text-anchor="middle" transform="rotate(-90,8,55)">Defl. (mm)</text>
+        </svg>
+      </div>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,rgba(155,89,182,0.1),rgba(155,89,182,0.05)); border-color:rgba(155,89,182,0.4);">
+        <div class="hl-title" style="color:#b97ad4;">Switch Disconnect</div>
+        <p>Bimetallic strip triggers at <strong style="color:#fff;">t = 0.6 s</strong> when mid-span displacement reaches the 5 mm threshold. Differential thermal expansion between Domain 1 (y > 0.6) and Domain 2 (y &lt; 0.6) drives the bending.</p>
+      </div>
+
+      <table class="mesh-table">
+        <thead><tr><th>Case</th><th>Max Temp</th><th>Max Defl.</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag-nl">NL</span> 2nd order fine</td><td class="val-fem">1093.1 K</td><td class="val-nl">36.37 mm</td></tr>
+          <tr><td><span class="tag-nl">NL</span> 2nd order coarse</td><td class="val-fem">1104.0 K</td><td class="val-nl">36.36 mm</td></tr>
+          <tr><td><span class="tag-nl">NL</span> 1st order fine</td><td class="val-fem">1103.0 K</td><td class="val-nl">35.88 mm</td></tr>
+          <tr><td><span class="tag-lin">LIN</span> 2nd order fine</td><td class="val-ana">1122.9 K</td><td class="val-ana">38.84 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===== BOTTOM ROW: CONCLUSIONS spanning full width ===== -->
+    <div class="panel teal col-span-2">
+      <div class="panel-title">
+        <span class="panel-num">07</span>
+        <h2>Key Conclusions</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <div class="subsection-title">Part I — Cantilever Beam</div>
+          <ul class="conclusion-list">
+            <li>Non-linear formulation introduces geometric stiffening, predicting <strong>lower tip deflections</strong> than linear theory (~15% reduction).</li>
+            <li>Tip deflection increases approximately <strong>linearly with load</strong> under both formulations.</li>
+            <li>Mesh convergence achieved beyond 120 elements — refinement beyond this only affects the 4th significant digit.</li>
+            <li>Incremental loading (3–4 iters/step) is far more efficient than single-step (8 iterations) due to better initial predictor quality.</li>
+            <li>FEM solutions agree closely with analytical results: 8.8% error (linear) and 8.1% error (non-linear).</li>
+          </ul>
+        </div>
+        <div>
+          <div class="subsection-title">Part II — Bimetallic Strip</div>
+          <ul class="conclusion-list">
+            <li>Non-linear model predicts <strong>smaller deflections and temperatures</strong> due to increased stiffness from geometric nonlinearity.</li>
+            <li>Switch disconnect time at <strong>t ≈ 0.6 s</strong> is similar for linear and nonlinear models; divergence grows at later times.</li>
+            <li>2nd-order elements on coarse mesh yield nearly identical results to fine mesh — superior efficiency over 1st-order elements.</li>
+            <li>1st-order elements on coarse mesh introduce visible deviation; fine mesh recovers accuracy comparable to 2nd-order elements.</li>
+            <li>The fully-coupled monolithic solver with Backward Euler integration provides unconditional stability across all tested cases.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 8: References -->
+    <div class="panel gold" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="panel-title">
+          <span class="panel-num">08</span>
+          <h2>References &amp; Method Summary</h2>
+        </div>
+
+        <div class="badge-list">
+          <span class="badge gold">Hyperelastic Finite Strain</span>
+          <span class="badge teal">Thermo-mechanical Coupling</span>
+          <span class="badge blue">Newton-Raphson</span>
+          <span class="badge red">Backward Euler</span>
+        </div>
+
+        <ul class="conclusion-list" style="margin-top:10px;">
+          <li>Lecture Notes, <em>Simulation of Coupled Problems</em>, SoSe 2025, University of Stuttgart.</li>
+          <li>G. Holzapfel, <em>Nonlinear Solid Mechanics: A Continuum Approach for Engineering</em>.</li>
+          <li>P. Wriggers, <em>Nonlinear Finite Element Method</em>.</li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Implementation Stack</div>
+        <div class="flow" style="flex-wrap:wrap;">
+          <div class="flow-step">FEniCS / FEniCSx</div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-step">Python</div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-step">2nd-order Δ elements</div>
+          <div class="flow-arrow">+</div>
+          <div class="flow-step">Monolithic solver</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-grid -->
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <div class="refs">Supervisor: Univ.-Prof. Dr.-Ing. Tim Ricken · ISD, University of Stuttgart</div>
+    <div class="course">SoCP 2025 · Non-linear Thermo-elasticity · Group 2</div>
+    <div class="refs">September 21, 2025</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatic loader and unloader for a press machine – Ganesh Terve</title>
+  <meta name="description" content="B.E. project: automatic loading and unloading of sheet-metal parts on a press machine with a quick-return mechanism, lead-screw actuator, magnetic gripper and Arduino control. Published in IJIRSET 2022.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="../">Ganesh Vasant Terve</a>
+    <nav><a href="../#projects">Projects</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+  <p class="crumb"><a href="../#projects">← All projects</a></p>
+  <h1>Automatic loader and unloader for a press machine</h1>
+  <p class="meta">B.E. Mechanical Engineering project, PES Modern College of Engineering, Pune (SPPU) · Team of four · 2022</p>
+
+  <div class="facts">
+    <div class="fact"><b>0.2–1 kg</b><span>Part weight handled</span></div>
+    <div class="fact"><b>3</b><span>Safety factor of the gripper</span></div>
+    <div class="fact"><b>150 mm</b><span>Cylinder stroke (25 mm bore)</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>
+    At the industry partner, eight press machines for punching, blanking and bending were loaded and
+    unloaded by hand: the operator puts the sheet on the die and takes the finished part out after the
+    stroke. That is slow and puts the operator's hands close to the die. The project built a mechanism
+    that loads the raw sheet and unloads the finished part in the same movement.
+  </p>
+
+  <h2>Design</h2>
+  <ul>
+    <li>A quick-return mechanism (crank-slider arrangement) for the transfer motion, with a faster return stroke.</li>
+    <li>A lead-screw linear actuator and a double-acting pneumatic cylinder (150 mm stroke, 25 mm bore) for the pick-and-place movements.</li>
+    <li>A magnetic gripper with a 12 V lifting solenoid rated for 3 kg. With parts of up to 1 kg this gives a safety factor of 3. A magnet was chosen over a pneumatic gripper because it does not depend on the surface roughness of the sheet. It works for ferritic parts only, and a vacuum gripper would be the option for other materials.</li>
+    <li>Frame made of MIG-welded square tubes. It was checked in ANSYS Static Structural (structural steel) for the loads from the mechanism.</li>
+    <li>The sequence is controlled by an Arduino and can be programmed for the cycle of the press.</li>
+  </ul>
+
+  <h2>Publication</h2>
+  <p>
+    G. Terve, M. Boda, M. Deshmukh, P. Falmari, S. P. Gosavi: "Automatic Loader and Unloader for Press
+    Machine". International Journal of Innovative Research in Science, Engineering and Technology (IJIRSET),
+    Vol. 11, Issue 6, June 2022.
+    DOI: <a href="https://doi.org/10.15680/IJIRSET.2022.1106030">10.15680/IJIRSET.2022.1106030</a>
+  </p>
+  <p><a class="btn" href="../docs/Automatic_Loader_Unloader_Press_Machine_IJIRSET_2022.pdf">Read the paper (PDF)</a></p>
+</article>
+</main>
+
+<footer><div class="wrap">© 2026 Ganesh Vasant Terve · <a href="../">Back to portfolio</a></div></footer>
+</body>
+</html>

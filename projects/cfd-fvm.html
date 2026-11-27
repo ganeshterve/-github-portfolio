@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D finite-volume CFD solver – Ganesh Terve</title>
+  <meta name="description" content="2D finite-volume solver for incompressible flow and scalar transport written from scratch in MATLAB: upwind convection, implicit Euler, PIMPLE pressure–velocity coupling, lid-driven cavity and jet cases.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="../">Ganesh Vasant Terve</a>
+    <nav><a href="../#projects">Projects</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+  <p class="crumb"><a href="../#projects">← All projects</a></p>
+  <h1>2D finite-volume CFD solver for incompressible flow</h1>
+  <p class="meta">University of Stuttgart · Course "Applied CFD 1", homework in a team of two · MATLAB</p>
+
+  <figure>
+    <img src="../assets/img/cfd-cavity.png" alt="Lid-driven cavity: velocity magnitude and streamlines at t = 15.2 s">
+    <figcaption>Lid-driven cavity at Re ≈ 560 (0.1 m box, lid speed 0.1 m/s, 30 × 30 cells): the primary vortex and the two secondary vortices in the bottom corners.</figcaption>
+  </figure>
+
+  <h2>What the code does</h2>
+  <ul>
+    <li>Cell-centred finite volumes on a structured 2D grid. The operators (time derivative, convection, diffusion, source) each assemble a sparse matrix, and they are added together like terms of the equation.</li>
+    <li>First-order upwind for convection, central differences for diffusion, implicit Euler in time.</li>
+    <li>Fixed-value and zero-gradient boundary conditions on each face.</li>
+    <li>Incompressible Navier–Stokes on a collocated grid with a PIMPLE-type loop: outer correctors solve the momentum equations, inner correctors solve the pressure equation built from H/A of the momentum matrix and then correct the velocities.</li>
+  </ul>
+
+  <h2>Cases</h2>
+  <div class="pair">
+    <figure><img src="../assets/img/cfd-jet.png" alt="Jet entering a box, velocity magnitude"><figcaption>Jet entering a closed box through the middle of the left wall at 0.1 m/s, with a pressure outlet on the right (50 × 50 cells). At t = 1.8 s the starting jet has rolled up into a symmetric vortex pair.</figcaption></figure>
+    <figure><img src="../assets/img/cfd-jet-T.png" alt="Temperature carried by the jet"><figcaption>The same jet carrying a temperature field (T = 1 at the inlet). The vortex pair rolls the front into a mushroom shape.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="../assets/img/cfd-oil.png" alt="Oil spill advection-diffusion"><figcaption>Oil spill: advection–diffusion from a circular source in a cross flow that changes direction over time (oil mass fraction at t = 500 s).</figcaption></figure>
+    <figure><img src="../assets/img/cfd-adv45.png" alt="Advection at 45 degrees to the grid"><figcaption>Pure advection of a step at 45° to the grid. The smeared front shows the numerical diffusion of first-order upwind.</figcaption></figure>
+  </div>
+
+  <p class="links">
+    <a class="btn" href="https://github.com/ganeshterve/-github-portfolio/tree/main/code/cfd_fvm_matlab">Source code on GitHub</a>
+    <a class="btn" href="../code/heat_conduction_1d/">Related: 1D nonlinear heat conduction</a>
+  </p>
+  <p class="note">Homework written together with Muhammad Hamza. The figures were produced by running the code as it is in the repository.</p>
+</article>
+</main>
+
+<footer><div class="wrap">© 2026 Ganesh Vasant Terve · <a href="../">Back to portfolio</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ganesh Terve – Simulation Portfolio</title>
+  <meta name="description" content="Simulation projects of Ganesh Vasant Terve: FEM, crash simulation with human body models, nonlinear thermo-elasticity, CFD. M.Sc. Computational Mechanics, University of Stuttgart.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="./">Ganesh Vasant Terve</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Ganesh Vasant Terve</h1>
+    <p class="role">Simulation / CAE Engineer · FEM · Crash · Computational Mechanics</p>
+    <p>
+      I am finishing my M.Sc. in Computational Mechanics of Materials and Structures (COMMAS) at the
+      University of Stuttgart (expected 04/2027). Before that I worked two years as an R&amp;D and design
+      engineer at Tsubaki Conveyor Systems India, running ANSYS structural, modal and vibration analyses
+      on conveyor chains and correlating them with test data.
+    </p>
+    <p>
+      This page collects the simulation projects I can show publicly: an LS-DYNA crash simulation with a
+      female human body model, a nonlinear thermo-elastic FEM code written in FEniCS, a 2D finite-volume
+      CFD solver and my bachelor project. Based in Stuttgart, available for full-time roles from 04/2027.
+    </p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/ganesh-terve">LinkedIn</a>
+      <a class="btn" href="mailto:ganesh.terve@outlook.com">ganesh.terve@outlook.com</a>
+      <a class="btn" href="https://github.com/ganeshterve">GitHub</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+
+      <div class="card">
+        <a href="projects/crash-hbm.html"><img src="assets/img/crash-lsprepost.jpg" alt="ViVA OpenHBM F50 female occupant model on a simplified seat with seat belt, LS-PrePost view"></a>
+        <div class="body">
+          <h3>Frontal crash simulation with the ViVA OpenHBM F50 female model</h3>
+          <p>Group project. I ran the explicit frontal impact in LS-DYNA (MPP) and did the post-processing: kinematics, rib-cage stress, belt forces, HIC36 = 258, CSI = 114.2.</p>
+          <ul class="tags"><li>LS-DYNA</li><li>LS-PrePost</li><li>PIPER</li><li>Explicit FEM</li></ul>
+          <a class="more" href="projects/crash-hbm.html">Read more →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a href="projects/thermo-elasticity.html"><img src="assets/img/te-loaddefl.jpg" alt="Maximum deflection versus transverse load, analytical and FEM, linear and nonlinear"></a>
+        <div class="body">
+          <h3>Nonlinear thermo-elasticity with the finite element method</h3>
+          <p>Monolithic coupled solver in FEniCS: own constitutive law, weak forms, consistent tangents and Newton–Raphson. Verified on a cantilever beam and a bimetallic strip.</p>
+          <ul class="tags"><li>FEniCS</li><li>Python</li><li>Nonlinear FEM</li><li>Coupled problems</li></ul>
+          <a class="more" href="projects/thermo-elasticity.html">Read more →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a href="projects/cfd-fvm.html"><img src="assets/img/cfd-cavity.png" alt="Lid-driven cavity velocity magnitude with streamlines"></a>
+        <div class="body">
+          <h3>2D finite-volume CFD solver for incompressible flow</h3>
+          <p>A finite-volume code written from scratch in MATLAB: upwind convection, implicit Euler and PIMPLE-type pressure–velocity coupling. Cases include a lid-driven cavity, a jet in a box and scalar transport.</p>
+          <ul class="tags"><li>MATLAB</li><li>FVM</li><li>Navier–Stokes</li><li>PIMPLE</li></ul>
+          <a class="more" href="projects/cfd-fvm.html">Read more →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a href="projects/press-loader.html"><div class="noimg">Bachelor project · published in IJIRSET, June 2022</div></a>
+        <div class="body">
+          <h3>Automatic loader and unloader for a press machine</h3>
+          <p>B.E. team project: quick-return mechanism and lead-screw linear actuator, controlled by an Arduino, with a frame checked in ANSYS Static Structural.</p>
+          <ul class="tags"><li>Mechanism design</li><li>ANSYS</li><li>Arduino</li><li>Prototype</li></ul>
+          <a class="more" href="projects/press-loader.html">Read more →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">10/2026 – present</div>
+        <div class="what">Master's thesis – New Motion Labs, UK</div>
+        <p>Mesh-based contact force models for worn chain drives: FEA, Fortran, analytical calibration and validation with high-speed camera recordings. ANSYS is the FEM baseline, cross-checked with CalculiX (0.1–0.5 % relative difference). The thesis code is company property and not public.</p>
+      </li>
+      <li>
+        <div class="when">01/2026 – 09/2026</div>
+        <div class="what">Student research assistant (HiWi) – IFT, University of Stuttgart</div>
+        <p>FEM of the load-carrying behaviour of an AGV, CAD in Autodesk Inventor and 3D-printed prototypes.</p>
+      </li>
+      <li>
+        <div class="when">08/2022 – 08/2024</div>
+        <div class="what">R&amp;D &amp; Design Engineer – Tsubaki Conveyor Systems India</div>
+        <p>ANSYS structural, modal and vibration analyses of conveyor components, correlated with test data. Python scripts for engineering calculations. 15 % material saving on an MF conveyor chain without loss of breaking strength.</p>
+      </li>
+      <li>
+        <div class="when">06/2018 – 06/2019</div>
+        <div class="what">Diploma Trainee Engineer – Materials Testing, Bharat Forge</div>
+        <p>Tensile, impact, hardness and bending tests on forged, cast and aluminium components.</p>
+      </li>
+    </ul>
+
+    <h2 style="margin-top:28px">Education</h2>
+    <ul class="timeline">
+      <li><div class="when">10/2024 – expected 04/2027</div><div class="what">M.Sc. Computational Mechanics of Materials and Structures (COMMAS), University of Stuttgart</div></li>
+      <li><div class="when">08/2019 – 08/2022</div><div class="what">B.E. Mechanical Engineering, Savitribai Phule Pune University</div></li>
+      <li><div class="when">06/2015 – 06/2018</div><div class="what">Diploma in Mechanical Engineering, MSBTE</div></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>FEA / CAE</dt><dd>ANSYS Mechanical, Workbench and APDL, LS-DYNA and LS-PrePost, CalculiX, Abaqus (basic), Radioss (basic), HyperMesh (basic)</dd>
+      <dt>Numerics / CFD</dt><dd>FEniCS, OpenFOAM, finite-volume methods, nonlinear FEM, mesh convergence studies</dd>
+      <dt>Programming</dt><dd>Python (NumPy, SciPy, Pandas, Matplotlib), MATLAB, Fortran, C++ (basic), Git/GitHub</dd>
+      <dt>CAD</dt><dd>SolidWorks, Autodesk Inventor, CATIA V5, AutoCAD</dd>
+      <dt>Languages</dt><dd>English C1, German B1 (course ongoing), Marathi and Hindi native</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      E-mail: <a href="mailto:ganesh.terve@outlook.com">ganesh.terve@outlook.com</a><br>
+      LinkedIn: <a href="https://www.linkedin.com/in/ganesh-terve">linkedin.com/in/ganesh-terve</a><br>
+      Location: Stuttgart, Germany
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ganesh Vasant Terve. Figures are my own simulation results.</div>
+</footer>
+
+</body>
+</html>

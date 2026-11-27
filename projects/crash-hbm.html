@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontal crash simulation with ViVA OpenHBM F50 – Ganesh Terve</title>
+  <meta name="description" content="Explicit frontal impact simulation in LS-DYNA with the ViVA OpenHBM 50th-percentile female human body model: occupant kinematics, rib-cage stress, belt forces, HIC36 and CSI.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="../">Ganesh Vasant Terve</a>
+    <nav><a href="../#projects">Projects</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+  <p class="crumb"><a href="../#projects">← All projects</a></p>
+  <h1>Frontal crash simulation with the ViVA OpenHBM F50 female model</h1>
+  <p class="meta">University of Stuttgart, IMSB · Course project "Computational Human Body Models", group of four, 01/2026 · LS-DYNA (MPP via LS-Run), LS-PrePost, PIPER</p>
+
+  <figure>
+    <img src="../assets/img/crash-lsprepost.jpg" alt="ViVA OpenHBM F50 on a simplified seat with three-point belt, LS-PrePost, time 0">
+    <figcaption>Set-up at t = 0: ViVA OpenHBM F50 with simplified cervical (SC) spine, simplified seat, three-point belt and floor.</figcaption>
+  </figure>
+
+  <div class="facts">
+    <div class="fact"><b>258</b><span>HIC36 (583.9–600.3 ms)</span></div>
+    <div class="fact"><b>114.2</b><span>Chest severity index (CSI)</span></div>
+    <div class="fact"><b>5.1 kN</b><span>Shoulder belt force (lap 0.36 kN)</span></div>
+    <div class="fact"><b>+5°</b><span>Head rotation set in PIPER</span></div>
+  </div>
+
+  <h2>Why this study</h2>
+  <p>
+    Most crash-safety work has been done with male-representative occupant models, so there is less
+    insight into how a female occupant loads the belt and where the injury risk sits. We looked at a
+    belted 50th-percentile female in a frontal impact and evaluated her kinematics, the stress in the
+    rib cage, the belt forces and the standard head and chest injury criteria.
+  </p>
+
+  <h2>Workflow and my part</h2>
+  <ul>
+    <li><b>Load case and repositioning (whole group):</b> in PIPER the lower limbs were fixed and the skull was rotated by +5° about the Y-axis, and the repositioned model was exported to LS-DYNA.</li>
+    <li><b>Simulation (my part):</b> ran the explicit frontal impact with an MPP preset in LS-Run. End time 750 ms with impact at about 500 ms, and ENDMAS set to 1E8 so small contact issues would not stop the run early. A first attempt in OpenRadioss had terminated abruptly, so the group moved the simulation to LS-DYNA.</li>
+    <li><b>Post-processing (my part):</b> evaluated nodout and element results in LS-PrePost: acromion and head-CG displacement, rib-cage effective stress, belt forces, HIC36 and CSI.</li>
+    <li>Interpretation of the results and the report were done together.</li>
+  </ul>
+
+  <h2>Occupant motion, 500–652.72 ms</h2>
+  <figure>
+    <img id="frame" src="../assets/img/crash-frames/t500.jpg" alt="Occupant kinematics frame">
+    <figcaption>
+      <input id="slider" type="range" min="0" max="16" value="0" step="1" style="width:100%;max-width:640px" aria-label="Simulation time">
+      <br><span id="tlabel">t = 500 ms</span> · drag the slider to step through the impact.
+    </figcaption>
+  </figure>
+  <div class="pair">
+    <figure><img src="../assets/img/acromion-left.png" alt="Left acromion displacement in X, Y and Z"><figcaption>Left acromion displacement in X, Y and Z: about 325 mm forward travel.</figcaption></figure>
+    <figure><img src="../assets/img/image-002.png" alt="Head CG rotation about X over time"><figcaption>Head CG rotation about X, minimum about −0.37 rad near 600 ms.</figcaption></figure>
+  </div>
+
+  <h2>Rib-cage stress</h2>
+  <div class="pair">
+    <figure><img src="../assets/img/ribs-t500.jpg" alt="Rib cage effective stress at 500 ms"><figcaption>Effective (von Mises) stress at 500 ms.</figcaption></figure>
+    <figure><img src="../assets/img/ribs-t652.jpg" alt="Rib cage effective stress at 652.72 ms"><figcaption>At 652.72 ms the stress concentrates in the anterior rib segments and the sternum.</figcaption></figure>
+  </div>
+  <figure style="max-width:720px">
+    <video src="../assets/img/ribcage-stress.mp4" controls muted playsinline preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)"></video>
+    <figcaption>Rib-cage effective stress over the impact (LS-PrePost animation).</figcaption>
+  </figure>
+
+  <h2>Injury criteria</h2>
+  <div class="pair">
+    <figure><img src="../assets/img/hic.png" alt="HIC36 time history"><figcaption>HIC36 = 258, well below the tolerance of 1000 for severe head injury.</figcaption></figure>
+    <figure><img src="../assets/img/csi.png" alt="Chest severity index time history"><figcaption>CSI = 114.2 (595.6–601.1 ms), far below the commonly cited limit of 1000.</figcaption></figure>
+  </div>
+  <p>
+    Both criteria stay well below their limits, so in this load case the belt gives the F50 occupant good
+    protection. Visible deformation of the thorax did not mean injurious loading, which is why we read the
+    deformation together with the injury metrics. The run stopped at 652.72 ms because of numerical
+    instability. The injury-relevant phase was already complete by then, but the late post-impact motion
+    was not assessed.
+  </p>
+
+  <p><a class="btn" href="../docs/Frontal_Impact_ViVA_F50_Report.pdf">Read the full project report (PDF, 25 pages)</a></p>
+  <p class="note">
+    Group project with Siddhesh Ambilduke, Mayur Bhande and Vaibhav Bardhan, supervised at IMSB by
+    Prof. Dr. Syn Schmitt. The ViVA OpenHBM model is open source (GPL-3.0, Östh, Brolin, Mendoza-Vazquez et al.)
+    and is not copied into this repository.
+  </p>
+</article>
+</main>
+
+<footer><div class="wrap">© 2026 Ganesh Vasant Terve · <a href="../">Back to portfolio</a></div></footer>
+
+<script>
+  (function () {
+    var t = [500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,"652.72"];
+    var img = document.getElementById("frame"), lab = document.getElementById("tlabel"), s = document.getElementById("slider");
+    t.forEach(function (v) { var p = new Image(); p.src = "../assets/img/crash-frames/t" + String(v).replace(".", "_") + ".jpg"; });
+    s.addEventListener("input", function () {
+      var v = t[s.value];
+      img.src = "../assets/img/crash-frames/t" + String(v).replace(".", "_") + ".jpg";
+      lab.textContent = "t = " + v + " ms";
+    });
+  })();
+</script>
+</body>
+</html>

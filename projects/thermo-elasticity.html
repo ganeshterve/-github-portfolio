@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonlinear thermo-elasticity with FEM – Ganesh Terve</title>
+  <meta name="description" content="Monolithic nonlinear thermo-mechanical finite element solver in FEniCS: Helmholtz free energy, weak forms, consistent tangents, Newton–Raphson, Backward Euler. Cantilever beam and bimetallic strip.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="../">Ganesh Vasant Terve</a>
+    <nav><a href="../#projects">Projects</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+  <p class="crumb"><a href="../#projects">← All projects</a></p>
+  <h1>Nonlinear thermo-elasticity with the finite element method</h1>
+  <p class="meta">University of Stuttgart, ISD · Course "Simulation of Coupled Problems with the FEM", group of two, summer semester 2025 · FEniCS, Python, Docker, Linux</p>
+
+  <div class="facts">
+    <div class="fact"><b>8.1 %</b><span>Nonlinear FEM vs. analytical tip deflection</span></div>
+    <div class="fact"><b>3–4</b><span>Newton iterations per load step (incremental)</span></div>
+    <div class="fact"><b>10⁻¹¹</b><span>Final residual</span></div>
+    <div class="fact"><b>≈15 %</b><span>Lower deflection than linear theory</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>
+    In coupled thermo-mechanical problems the nonlinearity comes from large deformations, the material
+    law and the temperature coupling at the same time, so getting a converged and accurate solution is
+    not trivial. The goal was to derive the formulation ourselves, implement it as a monolithic solver
+    and verify it against analytical results.
+  </p>
+
+  <h2>Formulation</h2>
+  <ul>
+    <li>Constitutive law from a Helmholtz free energy with a hyperelastic part (invariants of C, volumetric term) and thermal coupling. The Simo–Pister model is the special case used for comparison.</li>
+    <li>Balance of linear momentum and the energy balance written in the reference configuration and turned into Galerkin weak forms.</li>
+    <li>Consistent linearisation of both residuals. The coupled Newton–Raphson system is
+      [K<sub>uu</sub> K<sub>uθ</sub>; K<sub>θu</sub> K<sub>θθ</sub>] {Δu; Δθ} = −{R<sub>u</sub>; R<sub>θ</sub>},
+      with material and geometric stiffness, both coupling blocks, and heat capacity plus conduction.</li>
+    <li>Second-order triangles in space, Backward Euler in time (implicit, unconditionally stable).</li>
+    <li>Implemented in FEniCS (Python), run in Docker on Linux.</li>
+  </ul>
+
+  <h2>Part I – cantilever beam</h2>
+  <p>Beam length 1.5 m, cross-section 0.1 m, mesh 120 × 8 × 2, transverse load up to 100 kN.</p>
+  <div class="pair">
+    <figure><img src="../assets/img/te-loaddefl.jpg" alt="Maximum deflection versus load, analytical and FEM, linear and nonlinear"><figcaption>Maximum deflection vs. load: analytical and FEM, linear and nonlinear.</figcaption></figure>
+    <figure><img src="../assets/img/te-newton.jpg" alt="Newton residual versus iteration"><figcaption>Residual per Newton iteration for the full load in one step.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th>Case</th><th>FEM</th><th>Analytical</th><th>Difference</th></tr>
+    <tr><td>Linear</td><td>175.97 mm</td><td>192.86 mm</td><td>8.8 %</td></tr>
+    <tr><td>Nonlinear</td><td>149.63 mm</td><td>162.78 mm</td><td>8.1 %</td></tr>
+  </table>
+  <ul>
+    <li>The nonlinear formulation picks up geometric stiffening and predicts about 15 % less tip deflection than linear theory.</li>
+    <li>Beyond 120 elements, further refinement changes only the 4th significant digit of the tip deflection.</li>
+    <li>Applying the load in increments needs 3–4 iterations per step instead of 8 for the full load at once, because each step starts from the previous converged state. This halved the iteration count.</li>
+  </ul>
+
+  <h2>Part II – bimetallic strip</h2>
+  <p>A 100 mm strip heated from 300 K, with two materials of different thermal expansion. It works as a switch that disconnects when the mid-span deflection reaches 5 mm.</p>
+  <div class="pair">
+    <figure><img src="../assets/img/te-strip.jpg" alt="Strip deflection over time"><figcaption>Deflection over time, linear and nonlinear.</figcaption></figure>
+    <figure><img src="../assets/img/te-strip-T.jpg" alt="Strip temperature over time"><figcaption>Temperature over time.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th>Case</th><th>Max. temperature</th><th>Max. deflection</th></tr>
+    <tr><td>Nonlinear, 2nd order, fine</td><td>1093.1 K</td><td>36.37 mm</td></tr>
+    <tr><td>Nonlinear, 2nd order, coarse</td><td>1104.0 K</td><td>36.36 mm</td></tr>
+    <tr><td>Nonlinear, 1st order, fine</td><td>1103.0 K</td><td>35.88 mm</td></tr>
+    <tr><td>Linear, 2nd order, fine</td><td>1122.9 K</td><td>38.84 mm</td></tr>
+  </table>
+  <ul>
+    <li>The switch disconnects at about t = 0.6 s in both the linear and the nonlinear model. The two drift apart later in time.</li>
+    <li>Second-order elements on the coarse mesh give almost the same result as on the fine mesh. First-order elements need the fine mesh to get there.</li>
+  </ul>
+
+  <p class="links">
+    <a class="btn" href="../docs/Nonlinear_Thermoelasticity_FEM_Report.pdf">Read the full report (PDF, 38 pages)</a>
+    <a class="btn" href="../docs/poster_thermo_elasticity.html">Open the project poster</a>
+  </p>
+  <p class="note">Group project with Adinath Shirodkar, supervised by Prof. Dr.-Ing. Tim Ricken.</p>
+</article>
+</main>
+
+<footer><div class="wrap">© 2026 Ganesh Vasant Terve · <a href="../">Back to portfolio</a></div></footer>
+</body>
+</html>
