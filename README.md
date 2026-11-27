@@ -4,7 +4,7 @@ Source of my portfolio website, published with GitHub Pages.
 
 **Live site:** https://ganeshterve.github.io/-github-portfolio/
 
-M.Sc. Computational Mechanics of Materials and Structures (COMMAS), University of Stuttgart (expected 04/2027).
+M.Sc. Computational Mechanics of Materials and Structures (COMMAS), University of Stuttgart.
 Simulation / CAE engineer: FEM, crash simulation, nonlinear computational mechanics.
 
 ## Projects
